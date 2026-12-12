@@ -1,14 +1,9 @@
-from fastapi.testclient import TestClient
-
-from app.main import create_app
-
-
-def test_health_endpoint_returns_ok():
+def test_health_endpoint_returns_ok(client):
     # Given
-    client = TestClient(create_app())
+    url = "/health"
 
     # When
-    response = client.get("/health")
+    response = client.get(url)
 
     # Then
     assert response.status_code == 200
